@@ -63,7 +63,7 @@ export const projects: Project[] = [
         description: "A rhythm game made with HaxeFlixel.",
         url: Utils.getGithubRepo('LineTapper'),
         repo: "LineTapper",
-        tags: ["rhythm", "haxeflixel", "haxe"],
+        tags: ["game", "rhythm", "haxeflixel", "haxe"],
         status: "inactive"
     },
     {
@@ -79,7 +79,7 @@ export const projects: Project[] = [
         description: "A Friday Night Funkin' Engine.",
         url: Utils.getGithubRepo('FNF-CDEV-Engine'),
         repo: "FNF-CDEV-Engine",
-        tags: ["friday-night-funkin", "rhythm", "haxe", "haxeflixel"],
+        tags: ["game", "friday-night-funkin", "rhythm", "haxe", "haxeflixel"],
         status: "archived"
     },
     {
@@ -104,5 +104,13 @@ export const projects: Project[] = [
         repo: "hxdc",
         tags: ["haxe", "haxeui", "discord", "client"],
         status: "inactive"
+    },
+    {
+        name: "catcher",
+        description: "A rhythm game involving mouse.",
+        url: Utils.getGithubRepo('catcher'),
+        repo: "catcher",
+        tags: ["game", "rhythm", "haxeflixel", "haxe"],
+        status: "active"
     },
 ]
