@@ -85,7 +85,7 @@ export const projects: Project[] = [
     {
         name: "CoreCat Website",
         description: "My personal website.",
-        url: "https://corecathx.github.io",
+        url: "https://corecat.my.id",
         tags: ["astro", "typescript", "web"],
         status: "active"
     },
