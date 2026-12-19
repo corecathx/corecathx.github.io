@@ -269,5 +269,40 @@ export const artworks: Artwork[] = [
         date: '15-10-2026',
         tags: ['whisker', 'full-artwork']
     },
+    {
+        title: "Frizals",
+        description: "[Event] Artwork Request for @fowrelsz (Instagram).",
+        image: Utils.getArtworkImage('Frizals--24-10-2026.png'),
+        date: '24-10-2026',
+        tags: ['fanart', 'full-artwork']
+    },
+    {
+        title: "Neos",
+        description: "[Event] Artwork Request for @none.like.neos (Instagram).",
+        image: Utils.getArtworkImage('Neos--29-10-2026.png'),
+        date: '29-10-2026',
+        tags: ['fanart', 'full-artwork']
+    },
+    {
+        title: "Mofu",
+        description: "[Event] Artwork Request for @coachitam_ (Instagram).",
+        image: Utils.getArtworkImage('Mofu--07-11-2026.png'),
+        date: '07-11-2026',
+        tags: ['fanart', 'full-artwork']
+    },
+    {
+        title: "R1f4",
+        description: "[Event] Artwork Request for @rifani_lazyartizt (Instagram).",
+        image: Utils.getArtworkImage('R1f4--22-11-2026.png'),
+        date: '22-11-2026',
+        tags: ['fanart', 'full-artwork']
+    },
+    {
+        title: "Alpi",
+        description: "[Event] Artwork Request for @zepphyrjet (Instagram).",
+        image: Utils.getArtworkImage('Zepp--03-12-2026.png'),
+        date: '03-12-2026',
+        tags: ['fanart', 'full-artwork']
+    },
 ]
 //
