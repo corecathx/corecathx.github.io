@@ -34,6 +34,10 @@ function getArtworkTime(date?: string) {
     return new Date(year, month - 1, day).getTime();
 }
 
+export function getArtworksByTag(tag: string) {
+    return artworks.filter(artwork => artwork.tags.includes(tag))
+}
+
 export function getSortedArtworks() {
     return [...artworks].sort(
         (a, b) => getArtworkTime(b.date) - getArtworkTime(a.date)
