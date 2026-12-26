@@ -304,5 +304,12 @@ export const artworks: Artwork[] = [
         date: '03-12-2026',
         tags: ['event', 'fanart', 'full-artwork']
     },
+    {
+        title: "Cat World",
+        description: "A cat in his World.",
+        image: Utils.getArtworkImage('Cat_World--25-12-2026.png'),
+        date: '25-12-2026',
+        tags: ['corecat', 'full-artwork']
+    },
 ]
 //
