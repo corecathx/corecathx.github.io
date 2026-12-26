@@ -1,0 +1,26 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { artworks } from "../../data/artworks";
+import { Utils } from "../../utils/Utils";
+
+export function getStaticPaths() {
+    return artworks.map((artwork) => ({
+        params: { slug: Utils.slugify(artwork.title) },
+        props: { artwork },
+    }));
+}
+
+const { artwork } = Astro.props;
+const target = `/artworks/#${Utils.slugify(artwork.title)}`;
+---
+
+<MainLayout
+    title={artwork.title}
+    description={artwork.description}
+    image={artwork.image}
+    largeCard
+>
+    <script is:inline define:vars={{ target }}>
+        location.replace(target);
+    </script>
+</MainLayout>

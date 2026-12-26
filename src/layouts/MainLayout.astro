@@ -4,7 +4,7 @@ import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import Metadata from "../components/Metadata.astro";
 
-const { title = "CoreCat", description, image } = Astro.props;
+const { title = "CoreCat", description, image, largeCard } = Astro.props;
 ---
 
 <html lang="en">
@@ -20,7 +20,7 @@ const { title = "CoreCat", description, image } = Astro.props;
             href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp"
         />
 
-        <Metadata title={title} description={description} image={image} />
+        <Metadata title={title} description={description} image={image} largeCard={largeCard} />
 
         <style>
             .checkerboard {
@@ -39,7 +39,6 @@ const { title = "CoreCat", description, image } = Astro.props;
                 }
             }
         </style>
-        <title>{title}</title>
     </head>
 
     <body class="checkerboard p-2">

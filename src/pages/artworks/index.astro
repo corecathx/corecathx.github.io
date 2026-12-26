@@ -151,18 +151,32 @@ const tags = getArtworkTags();
                         </span>
                     </label>
 
-                    <a
-                        id="artwork-modal-download"
-                        href=""
-                        download
-                        aria-disabled="true"
-                        class="flex items-center justify-center gap-2 border border-white/50 hover:bg-white text-white hover:text-black px-3 py-2 text-sm opacity-40 pointer-events-none"
-                    >
-                        <span class="material-symbols-sharp text-base">
+                    <div class="flex gap-2">
+                        <a
+                            id="artwork-modal-download"
+                            href=""
                             download
-                        </span>
-                        Download
-                    </a>
+                            aria-disabled="true"
+                            class="flex flex-1 items-center justify-center gap-2 border border-white/50 hover:bg-white text-white hover:text-black px-3 py-2 text-sm opacity-40 pointer-events-none"
+                        >
+                            <span class="material-symbols-sharp text-base">
+                                download
+                            </span>
+                            Download
+                        </a>
+
+                        <button
+                            type="button"
+                            id="artwork-modal-share"
+                            class="flex items-center justify-center border border-white/50 hover:bg-white hover:text-black px-3"
+                            aria-label="Copy link"
+                            title="Copy link"
+                        >
+                            <span class="material-symbols-sharp text-base">
+                                link
+                            </span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -177,6 +191,8 @@ const tags = getArtworkTags();
 
 <script>
     // @ts-nocheck
+
+    import { Utils } from "../../utils/Utils";
 
     const characterButtons = document.querySelectorAll(".filter-character");
     const tagButtons = document.querySelectorAll(".filter-tag");
@@ -279,6 +295,10 @@ const tags = getArtworkTags();
     const tagsContainer = document.querySelector("#artwork-modal-tags");
     const download = document.querySelector("#artwork-modal-download");
     const policyCheckbox = document.querySelector("#artwork-policy-checkbox");
+    const share = document.querySelector("#artwork-modal-share");
+    const shareIcon = share.querySelector("span");
+    let shareTimeout;
+    let currentSlug = "";
 
     policyCheckbox.addEventListener("change", () => {
         const allowed = policyCheckbox.checked;
@@ -312,6 +332,11 @@ const tags = getArtworkTags();
 
             modal.showModal();
 
+            currentSlug = Utils.slugify(button.dataset.title);
+            history.replaceState(null, "", `#${currentSlug}`);
+            clearTimeout(shareTimeout);
+            setCopied(false);
+
             policyCheckbox.checked = false;
             download.classList.add("opacity-40", "pointer-events-none");
             download.setAttribute("aria-disabled", "true");
@@ -323,4 +348,34 @@ const tags = getArtworkTags();
             modal.close();
         }
     };
+
+    function setCopied(copied) {
+        shareIcon.textContent = copied ? "check" : "link";
+        share.classList.toggle("text-cyan-400", copied);
+        share.classList.toggle("border-cyan-400", copied);
+        share.classList.toggle("border-white/50", !copied);
+        share.classList.toggle("hover:bg-cyan-400", copied);
+        share.classList.toggle("hover:bg-white", !copied);
+    }
+
+    share.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(
+            `${location.origin}/artworks/${currentSlug}/`,
+        );
+
+        setCopied(true);
+        clearTimeout(shareTimeout);
+        shareTimeout = setTimeout(() => setCopied(false), 1500);
+    });
+
+    modal.addEventListener("close", () => {
+        history.replaceState(null, "", location.pathname);
+    });
+
+    [...document.querySelectorAll("[data-image]")]
+        .find(
+            (button) =>
+                `#${Utils.slugify(button.dataset.title)}` === location.hash,
+        )
+        ?.click();
 </script>

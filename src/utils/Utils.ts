@@ -2,6 +2,9 @@ const _baseGithubURL: string = 'https://github.com/corecathx';
 const _baseArtworkPath: string = '/images/artworks';
 
 export const Utils = {
+    slugify(title: string) {
+        return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    },
     getArtworkImage(name: string) {
         return `${_baseArtworkPath}/${name}`
     },

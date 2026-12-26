@@ -3,12 +3,14 @@ interface Props {
     title?: string;
     description?: string;
     image?: string;
+    largeCard?: boolean;
 }
 
 const {
     title = "CoreCat",
     description = "Programmer, Composer, and Artist.",
     image = "/images/og-image.png",
+    largeCard = false,
 } = Astro.props;
 
 const siteName = "CoreCat";
@@ -29,5 +31,8 @@ const ogImage = new URL(image, siteURL);
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:image" content={ogImage} />
 
-<meta name="twitter:card" content="summary" />
+<meta
+    name="twitter:card"
+    content={largeCard ? "summary_large_image" : "summary"}
+/>
 <meta name="twitter:image" content={ogImage} />
